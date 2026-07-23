@@ -47,6 +47,19 @@
   animation: floatBob 4s ease-in-out infinite;
 }
 
+/* ── Skill icon: fast spin-in then stop ── */
+@keyframes iconSpin {
+  0%   { transform: rotate(0deg)   scale(0.6); opacity: 0; }
+  60%  { transform: rotate(540deg) scale(1.1); opacity: 1; }
+  80%  { transform: rotate(700deg) scale(0.95); }
+  100% { transform: rotate(720deg) scale(1);   opacity: 1; }
+}
+
+.icon-spin {
+  animation: iconSpin 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center;
+}
+
 /* ── About image hover effects ── */
 .about-img {
   transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
