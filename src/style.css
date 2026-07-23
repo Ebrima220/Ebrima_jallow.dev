@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* ── Profile image: pop in on load ── */
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.6); }
+  70%  { transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ── Profile blob: continuous gentle shake/wobble ── */
+@keyframes blobShake {
+  0%   { transform: rotate(0deg)   scale(1); }
+  20%  { transform: rotate(3deg)   scale(1.03); }
+  40%  { transform: rotate(-3deg)  scale(0.98); }
+  60%  { transform: rotate(2deg)   scale(1.02); }
+  80%  { transform: rotate(-2deg)  scale(0.99); }
+  100% { transform: rotate(0deg)   scale(1); }
+}
+
+/* ── About image: float up/down on scroll entrance ── */
+@keyframes floatUp {
+  0%   { opacity: 0; transform: translateY(60px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ── About image: continuous slow float ── */
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* Applied classes */
+.profile-pop {
+  animation: popIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.blob-shake {
+  animation: blobShake 4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.about-img-enter {
+  animation: floatUp 0.9s ease-out both;
+}
+
+.about-img-float {
+  animation: floatBob 4s ease-in-out infinite;
+}
+
+/* ── About image hover effects ── */
+.about-img {
+  transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+  cursor: pointer;
+}
+
+.about-img:hover {
+  transform: scale(1.06) rotate(2deg);
+  box-shadow: 0 30px 60px rgba(20, 184, 166, 0.35), 0 10px 20px rgba(0,0,0,0.15);
+  filter: brightness(1.08) saturate(1.2);
+}
