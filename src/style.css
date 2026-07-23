@@ -60,6 +60,47 @@
   transform-origin: center;
 }
 
+/* ── Card scroll reveal: slide in from left/right ── */
+@keyframes slideInLeft {
+  0%   { opacity: 0; transform: translateX(-60px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  0%   { opacity: 0; transform: translateX(60px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutLeft {
+  0%   { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(-60px); }
+}
+
+@keyframes slideOutRight {
+  0%   { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(60px); }
+}
+
+.card-hidden {
+  opacity: 0;
+}
+
+.card-slide-in-left {
+  animation: slideInLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card-slide-in-right {
+  animation: slideInRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card-slide-out-left {
+  animation: slideOutLeft 0.4s ease-in both;
+}
+
+.card-slide-out-right {
+  animation: slideOutRight 0.4s ease-in both;
+}
+
 /* ── About image hover effects ── */
 .about-img {
   transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;

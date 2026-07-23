@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 import {
   MonitorSmartphone, // Responsive Design
   Bot,               // Agentic Engineering
@@ -141,21 +142,22 @@ const skills = [
   },
 ]
 
-// Individual skill card with spin-on-appear + spin-on-hover
-function SkillCard({ title, description, icon, delay }) {
+// Individual skill card with scroll reveal + spin-on-hover
+function SkillCard({ title, description, icon, index, delay }) {
   const [spinKey, setSpinKey] = useState(0)
+  const { ref, animClass } = useScrollReveal(index, delay)
 
   return (
     <div
-      key={title}
-      className="bg-white p-5 rounded-2xl shadow hover:shadow-md transition-shadow"
+      ref={ref}
+      className={`bg-white p-5 rounded-2xl shadow hover:shadow-md transition-shadow ${animClass}`}
       onMouseEnter={() => setSpinKey(k => k + 1)}
     >
       <div className="flex items-center gap-1 h-9 mb-3">
         <span
           key={spinKey}
           className="icon-spin inline-flex items-center gap-1"
-          style={{ animationDelay: spinKey === 0 ? delay : '0ms' }}
+          style={{ animationDelay: spinKey === 0 ? `${delay}ms` : '0ms' }}
         >
           {icon}
         </span>
@@ -179,7 +181,8 @@ export default function Skills() {
               title={title}
               description={description}
               icon={icon}
-              delay={`${i * 80}ms`}
+              index={i}
+              delay={i * 80}
             />
           ))}
         </div>
