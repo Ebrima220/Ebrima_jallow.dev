@@ -30,8 +30,8 @@ export default function About() {
           <h2 className="text-4xl font-semibold mb-6">About Me</h2>
           <div className="text-lg text-zinc-600 space-y-4">
             <p>I'm a front-end developer passionate about building responsive and user-friendly websites that look great on any device.</p>
-            <p>I work with HTML, Tailwind CSS, JavaScript, and TypeScript, constantly applying these skills to real-world projects that challenge me to grow and think like a professional developer.</p>
-            <p>Every day is an opportunity to sharpen my craft — whether that's writing cleaner code, improving UI details, or picking up a new technique. I'm driven by the satisfaction of turning ideas into polished, functional interfaces that people actually enjoy using.</p>
+            <p>I work with HTML, Tailwind CSS, JavaScript, and TypeScript, constantly applying these skills to real world projects that challenge me to grow and think like a professional developer.</p>
+            <p>Every day is an opportunity to sharpen my craft  whether that's writing cleaner code, improving UI details, or picking up a new technique. I'm driven by the satisfaction of turning ideas into polished, functional interfaces that people actually enjoy using.</p>
           </div>
         </div>
 

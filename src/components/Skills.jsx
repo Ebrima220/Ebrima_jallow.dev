@@ -4,7 +4,7 @@ import {
   Bot,               // Agentic Engineering
 } from 'lucide-react'
 
-/* ── Official Simple Icons SVG paths (brand logos) ── */
+/* Official Simple Icons SVG paths (brand logos) */
 const BrandIcon = ({ path, color = 'currentColor', size = 28, viewBox = '0 0 24 24' }) => (
   <svg
     width={size}
@@ -36,7 +36,7 @@ const Css3Icon = () => (
   />
 )
 
-/* JavaScript icon — yellow badge with black "JS" letters, matches the real logo */
+/* JavaScript icon - yellow badge with black "JS" letters, matches the real logo */
 const JsIcon = () => (
   <svg width="32" height="32" viewBox="0 0 630 630" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     {/* Yellow background */}
@@ -49,7 +49,7 @@ const JsIcon = () => (
   </svg>
 )
 
-/* React official icon — darker cyan so it reads clearly on white */
+/* React official icon - darker cyan so it reads clearly on white */
 const ReactIcon = () => (
   <BrandIcon
     size={36}
@@ -59,7 +59,7 @@ const ReactIcon = () => (
   />
 )
 
-/* Tailwind CSS official icon — proper square viewBox */
+/* Tailwind CSS official icon - proper square viewBox */
 const TailwindIcon = () => (
   <svg width="36" height="36" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path
@@ -101,7 +101,7 @@ const FigmaIcon = () => (
 const skills = [
   {
     title: 'HTML & CSS',
-    description: 'Semantic markup and styling — layouts, animations, and visual design from scratch.',
+    description: 'Semantic markup and styling with layouts, animations, and visual design from scratch.',
     icon: <><Html5Icon /><span className="mx-1" /><Css3Icon /></>,
   },
   {
@@ -121,7 +121,7 @@ const skills = [
   },
   {
     title: 'Responsive Design',
-    description: 'Layouts that look great on every screen — mobile, tablet, and desktop.',
+    description: 'Layouts that look great on every screen including mobile, tablet, and desktop.',
     icon: <MonitorSmartphone size={28} className="text-violet-500" />,
   },
   {
@@ -141,7 +141,7 @@ const skills = [
   },
 ]
 
-// ── Individual skill card with spin-on-appear + spin-on-hover
+// Individual skill card with spin-on-appear + spin-on-hover
 function SkillCard({ title, description, icon, delay }) {
   const [spinKey, setSpinKey] = useState(0)
 

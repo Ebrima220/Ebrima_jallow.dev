@@ -1,9 +1,9 @@
 const socials = [
-  { icon: 'fa-brands fa-facebook-f', href: '#' },
-  { icon: 'fa-brands fa-instagram', href: '#' },
-  { icon: 'fa-brands fa-linkedin-in', href: '#' },
-  { icon: 'fa-brands fa-x-twitter', href: '#' },
-  { icon: 'fa-brands fa-whatsapp', href: '#' },
+  { icon: 'fa-brands fa-facebook-f', href: 'https://www.facebook.com/ebrimasorry.jallow.7?mibextid=wwXIfr' },
+  { icon: 'fa-brands fa-instagram', href: 'https://www.instagram.com/_.ebrima_jallow?igsh=NzJndHo0N3JjN2Vr&utm_source=qr' },
+  { icon: 'fa-brands fa-linkedin-in', href: 'https://www.linkedin.com/in/ebrima-jallow-8b8449294?utm_source=share_via&utm_content=profile&utm_medium=member_ios' },
+  { icon: 'fa-brands fa-x-twitter', href: 'https://x.com/ebrima__jallow?s=11&t=wCgafdgG7QTUc4EZrASYXQ' },
+  { icon: 'fa-brands fa-whatsapp', href: 'https://wa.me/2202262364' },
 ]
 
 const contactInfo = [
@@ -30,6 +30,8 @@ export default function Contact() {
                 <a
                   key={icon}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 flex items-center justify-center rounded-full border border-zinc-700 text-zinc-400 hover:border-teal-500 hover:text-teal-400 transition-all"
                 >
                   <i className={icon}></i>
