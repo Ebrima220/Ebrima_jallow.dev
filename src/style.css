@@ -125,5 +125,9 @@
   html {
     @apply font-sans;
     scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+  html:not(.dark) {
+    color-scheme: light;
   }
 }
