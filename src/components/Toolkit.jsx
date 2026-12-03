@@ -153,23 +153,23 @@ function ToolCard({ name, description, href, index }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`bg-white p-4 rounded-xl shadow text-left hover:shadow-md transition-all group ${animClass}`}
+      className={`bg-white p-4 rounded-xl shadow text-left hover:shadow-md transition-all group dark:bg-zinc-800 ${animClass}`}
     >
-      <div className="flex items-center justify-center w-10 h-10 mb-3 rounded-lg bg-zinc-50 border border-zinc-100">
+      <div className="flex items-center justify-center w-10 h-10 mb-3 rounded-lg bg-zinc-50 border border-zinc-100 dark:border-zinc-300 dark:bg-zinc-100">
         {ICONS[name]}
       </div>
-      <h3 className="font-semibold text-xs text-zinc-900 mb-1 group-hover:text-teal-600">{name}</h3>
-      <p className="text-zinc-400 text-xs leading-relaxed">{description}</p>
+      <h3 className="font-semibold text-xs text-zinc-900 mb-1 group-hover:text-teal-600 dark:text-zinc-50 dark:group-hover:text-teal-400">{name}</h3>
+      <p className="text-zinc-400 text-xs leading-relaxed dark:text-zinc-400">{description}</p>
     </a>
   )
 }
 
 export default function Toolkit() {
   return (
-    <section id="tech" className="py-20 bg-zinc-100">
+    <section id="tech" className="py-20 bg-zinc-100 dark:bg-zinc-900">
       <div className="max-w-6xl mx-auto px-6 text-center">
-        <h2 className="text-4xl font-semibold mb-4">Developer Toolkit</h2>
-        <p className="text-zinc-500 mb-12">The tools and technologies in my stack. Click any to start learning.</p>
+        <h2 className="text-4xl font-semibold mb-4 text-zinc-900 dark:text-zinc-50">Developer Toolkit</h2>
+        <p className="text-zinc-500 mb-12 dark:text-zinc-400">The tools and technologies in my stack. Click any to start learning.</p>
         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {tools.map(({ name, description, href }, i) => (
             <ToolCard

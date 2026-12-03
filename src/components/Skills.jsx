@@ -3,11 +3,13 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 import {
   MonitorSmartphone, // Responsive Design
   Bot,               // Agentic Engineering
+  Database,          // Databases
 } from 'lucide-react'
 
 /* Official Simple Icons SVG paths (brand logos) */
-const BrandIcon = ({ path, color = 'currentColor', size = 28, viewBox = '0 0 24 24' }) => (
+const BrandIcon = ({ path, color = 'currentColor', size = 28, viewBox = '0 0 24 24', className }) => (
   <svg
+    className={className}
     width={size}
     height={size}
     viewBox={viewBox}
@@ -82,9 +84,25 @@ const GitIcon = () => (
 /* GitHub official icon */
 const GitHubIcon = () => (
   <BrandIcon
-    color="#181717"
+    className="text-zinc-900 dark:text-zinc-100"
     viewBox="0 0 98 96"
     path="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"
+  />
+)
+
+/* Node.js official icon */
+const NodeIcon = () => (
+  <BrandIcon
+    color="#339933"
+    path="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"
+  />
+)
+
+/* Express official icon */
+const ExpressIcon = () => (
+  <BrandIcon
+    className="text-zinc-900 dark:text-zinc-100"
+    path="M12.262 16.666h1.146l6.975-9.325H19.22zm9.778 1.441v.004l-4.334-5.706-.557.74 4.873 6.682H.945V4.173h9.505l5.026 6.7.574-.772-4.374-5.928h.003l-.719-.945H0v17.544h24zM10.917 8.705a3.8 3.8 0 0 0-1.292-1.183q-.796-.45-1.916-.45c-.746 0-1.37.14-1.906.424a3.76 3.76 0 0 0-1.31 1.12 4.9 4.9 0 0 0-.75 1.581 7.17 7.17 0 0 0 0 3.696c.148.567.402 1.101.75 1.573a3.5 3.5 0 0 0 1.31 1.066q.803.39 1.906.389 1.77 0 2.739-.868.966-.867 1.328-2.457h-1.139q-.271 1.084-.977 1.734-.704.651-1.952.65-.812 0-1.392-.342a3.1 3.1 0 0 1-.957-.869 3.5 3.5 0 0 1-.551-1.182 5 5 0 0 1-.17-1.133 9 9 0 0 0-.015-.286 4.5 4.5 0 0 1 .015-.829c.047-.418.147-.83.296-1.223A3.7 3.7 0 0 1 5.54 9.05a2.9 2.9 0 0 1 .922-.742q.541-.28 1.246-.28c.47 0 .869.093 1.23.28q.541.281.922.742.379.461.587 1.057t.225 1.246H5.625l.004.957h6.182a7.3 7.3 0 0 0-.18-1.924 4.9 4.9 0 0 0-.715-1.68z"
   />
 )
 
@@ -140,6 +158,21 @@ const skills = [
     description: 'Wireframing, prototyping, and translating UI designs into clean, pixel-perfect code.',
     icon: <FigmaIcon />,
   },
+  {
+    title: 'Node.js',
+    description: 'Server-side JavaScript for APIs, backend logic, and full applications.',
+    icon: <NodeIcon />,
+  },
+  {
+    title: 'Express',
+    description: 'A web framework for routes, APIs, and server applications on Node.js.',
+    icon: <ExpressIcon />,
+  },
+  {
+    title: 'Databases',
+    description: 'Storing, querying, and organizing data so applications can keep and serve it.',
+    icon: <Database size={28} className="text-sky-600" />,
+  },
 ]
 
 // Individual skill card with scroll reveal + spin-on-hover
@@ -150,7 +183,7 @@ function SkillCard({ title, description, icon, index, delay }) {
   return (
     <div
       ref={ref}
-      className={`bg-white p-5 rounded-2xl shadow hover:shadow-md transition-shadow ${animClass}`}
+      className={`bg-white p-5 rounded-2xl shadow hover:shadow-md transition-shadow dark:bg-zinc-800 ${animClass}`}
       onMouseEnter={() => setSpinKey(k => k + 1)}
     >
       <div className="flex items-center gap-1 h-9 mb-3">
@@ -162,18 +195,18 @@ function SkillCard({ title, description, icon, index, delay }) {
           {icon}
         </span>
       </div>
-      <h3 className="font-semibold text-base mb-1 text-zinc-900">{title}</h3>
-      <p className="text-zinc-500 text-xs leading-relaxed">{description}</p>
+      <h3 className="font-semibold text-base mb-1 text-zinc-900 dark:text-zinc-50">{title}</h3>
+      <p className="text-zinc-500 text-xs leading-relaxed dark:text-zinc-400">{description}</p>
     </div>
   )
 }
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-20 bg-zinc-100">
+    <section id="skills" className="py-20 bg-zinc-100 dark:bg-zinc-900">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-4xl font-semibold text-center mb-4">Skills &amp; Expertise</h2>
-        <p className="text-center text-zinc-500 mb-12">Frontend technologies and tools I work with every day.</p>
+        <h2 className="text-4xl font-semibold text-center mb-4 text-zinc-900 dark:text-zinc-50">Skills &amp; Expertise</h2>
+        <p className="text-center text-zinc-500 mb-12 dark:text-zinc-400">Technologies and tools I work with every day.</p>
         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {skills.map(({ title, description, icon }, i) => (
             <SkillCard

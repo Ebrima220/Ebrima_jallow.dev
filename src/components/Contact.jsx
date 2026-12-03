@@ -14,7 +14,7 @@ const contactInfo = [
 
 export default function Contact() {
   return (
-    <footer id="contact" className="bg-zinc-900 text-white py-16">
+    <footer id="contact" className="bg-zinc-900 text-white py-16 dark:bg-black">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-12 items-start mb-12">
 

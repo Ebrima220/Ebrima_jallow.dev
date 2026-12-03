@@ -1,8 +1,13 @@
 import { useState, useEffect } from 'react'
+import { Link, useLocation } from 'react-router'
+import { useLenis } from 'lenis/react'
+import ThemeToggle from './ThemeToggle'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
+  const lenis = useLenis()
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -11,53 +16,65 @@ export default function Navbar() {
   }, [])
 
   const links = [
-    { href: '#about', label: 'About' },
-    { href: '#skills', label: 'Skills' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#tech', label: 'Toolkit' },
-    { href: '#contact', label: 'Contact' },
+    { hash: 'skills', label: 'Skills' },
+    { hash: 'about', label: 'About' },
+    { hash: 'projects', label: 'Projects' },
+    { hash: 'tech', label: 'Toolkit' },
+    { hash: 'contact', label: 'Contact' },
   ]
 
   const closeMenu = () => setMenuOpen(false)
 
+  const scrollHome = () => {
+    if (pathname === '/') lenis?.scrollTo(0, { duration: 0.7 })
+  }
+
   return (
     <nav
       id="navbar"
-      className="fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300"
-      style={
+      className={`fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-md transition-all duration-300 ${
         scrolled
-          ? { background: 'rgba(63,63,70,0.97)', borderColor: 'rgba(63,63,70,0.5)' }
-          : { background: 'rgba(255,255,255,0.8)', backdropFilter: 'blur(12px)', borderColor: '#e4e4e7' }
-      }
+          ? 'border-zinc-600/50 bg-zinc-700/95 dark:border-zinc-800 dark:bg-zinc-950/95'
+          : 'border-zinc-200 bg-white/80 dark:border-zinc-800 dark:bg-zinc-950/80'
+      }`}
     >
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        <a
-          href="#"
-          className="shrink-0 font-bold text-xl tracking-wide"
-          style={{ color: scrolled ? '#e4e4e7' : '#18181b' }}
+        <Link
+          to="/"
+          onClick={scrollHome}
+          className={`shrink-0 font-bold text-xl tracking-wide ${
+            scrolled ? 'text-zinc-200' : 'text-zinc-900 dark:text-zinc-100'
+          }`}
         >
-          Ebrima <span className="text-teal-600">Jallow</span>
-        </a>
+          Ebrima <span className="text-teal-600 dark:text-teal-400">Jallow</span>
+        </Link>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-          {links.map(({ href, label }) => (
-            <a
-              key={href}
-              href={href}
-              className="hover:text-teal-600 transition-colors"
-              style={{ color: scrolled ? '#e4e4e7' : '#71717a' }}
-            >
-              {label}
-            </a>
-          ))}
-        </div>
+        <div className="flex items-center gap-3 md:gap-8">
+          {/* Desktop links */}
+          <div className="hidden md:flex items-center gap-8 text-sm font-medium">
+            {links.map(({ hash, label }) => (
+              <SectionLink
+                key={hash}
+                hash={hash}
+                label={label}
+                onHome={pathname === '/'}
+                className={`hover:text-teal-600 transition-colors dark:hover:text-teal-400 ${
+                  scrolled ? 'text-zinc-200' : 'text-zinc-500 dark:text-zinc-300'
+                }`}
+              />
+            ))}
+          </div>
+
+          <ThemeToggle
+            className={scrolled ? 'text-zinc-200' : 'text-zinc-500 dark:text-zinc-300'}
+          />
 
         {/* Mobile menu button */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden transition-colors"
-          style={{ color: scrolled ? '#e4e4e7' : '#71717a' }}
+          className={`md:hidden transition-colors ${
+            scrolled ? 'text-zinc-200' : 'text-zinc-500 dark:text-zinc-300'
+          }`}
           aria-label="Toggle menu"
         >
           {menuOpen ? (
@@ -70,18 +87,44 @@ export default function Navbar() {
             </svg>
           )}
         </button>
+        </div>
       </div>
 
       {/* Mobile dropdown */}
       {menuOpen && (
-        <div className="md:hidden border-t border-zinc-100 bg-white px-4 py-4 flex flex-col gap-4 text-sm text-zinc-500 font-medium">
-          {links.map(({ href, label }) => (
-            <a key={href} href={href} onClick={closeMenu} className="hover:text-teal-600 transition-colors">
-              {label}
-            </a>
+        <div className="md:hidden border-t border-zinc-100 bg-white px-4 py-4 flex flex-col gap-4 text-sm text-zinc-500 font-medium dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
+          {links.map(({ hash, label }) => (
+            <SectionLink
+              key={hash}
+              hash={hash}
+              label={label}
+              onHome={pathname === '/'}
+              onClick={closeMenu}
+              className="hover:text-teal-600 transition-colors"
+            />
           ))}
         </div>
       )}
     </nav>
+  )
+}
+
+function SectionLink({ hash, label, onHome, className, onClick }) {
+  if (onHome) {
+    return (
+      <a href={`#${hash}`} onClick={onClick} className={className}>
+        {label}
+      </a>
+    )
+  }
+
+  return (
+    <Link
+      to={{ pathname: '/', hash: `#${hash}` }}
+      onClick={onClick}
+      className={className}
+    >
+      {label}
+    </Link>
   )
 }
