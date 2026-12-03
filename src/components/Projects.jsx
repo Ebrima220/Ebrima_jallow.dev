@@ -65,7 +65,7 @@ function EmptyProjectCard() {
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-20 bg-white dark:bg-zinc-950">
+    <section id="projects" className="scroll-mt-20 py-20 bg-white dark:bg-zinc-950">
       <div className="max-w-6xl mx-auto px-6">
         <h2 className="text-4xl font-semibold mb-4 text-center text-zinc-900 dark:text-zinc-50">Projects</h2>
         <p className="text-zinc-500 mb-12 text-center dark:text-zinc-400">A selection of things I've built. More coming soon.</p>

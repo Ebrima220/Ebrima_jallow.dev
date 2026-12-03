@@ -203,7 +203,7 @@ function SkillCard({ title, description, icon, index, delay }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-20 bg-zinc-100 dark:bg-zinc-900">
+    <section id="skills" className="scroll-mt-20 py-20 bg-zinc-100 dark:bg-zinc-900">
       <div className="max-w-6xl mx-auto px-6">
         <h2 className="text-4xl font-semibold text-center mb-4 text-zinc-900 dark:text-zinc-50">Skills &amp; Expertise</h2>
         <p className="text-center text-zinc-500 mb-12 dark:text-zinc-400">Technologies and tools I work with every day.</p>

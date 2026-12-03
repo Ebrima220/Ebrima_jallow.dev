@@ -111,6 +111,15 @@ const VSCode = () => (
   </svg>
 )
 
+// Databases
+const Databases = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="12" cy="6" rx="7.5" ry="2.75" stroke="#336791" strokeWidth="1.8" />
+    <path d="M4.5 6v6c0 1.52 3.36 2.75 7.5 2.75s7.5-1.23 7.5-2.75V6" stroke="#336791" strokeWidth="1.8" />
+    <path d="M4.5 12v6c0 1.52 3.36 2.75 7.5 2.75s7.5-1.23 7.5-2.75v-6" stroke="#336791" strokeWidth="1.8" />
+  </svg>
+)
+
 // Icon map (keyed by tool name)
 const ICONS = {
   'HTML':         <Html5 />,
@@ -121,6 +130,7 @@ const ICONS = {
   'Next.js':      <NextJs />,
   'Tailwind CSS': <Tailwind />,
   'Vite':         <Vite />,
+  'Databases':    <Databases />,
   'Git':          <Git />,
   'GitHub':       <GitHub />,
   'Figma':        <Figma />,
@@ -136,6 +146,7 @@ const tools = [
   { name: 'Next.js',      description: 'React framework with SSR, routing, and full-stack support.',  href: 'https://nextjs.org/learn' },
   { name: 'Tailwind CSS', description: 'Utility-first CSS for rapid, consistent UI building.',        href: 'https://tailwindcss.com/docs' },
   { name: 'Vite',         description: 'Lightning-fast build tool and local dev server.',             href: 'https://vitejs.dev/guide' },
+  { name: 'Databases',    description: 'Stores, queries, and organizes the data an application needs to remember.', href: 'https://www.postgresql.org/docs/' },
   { name: 'Git',          description: 'Version control for tracking and managing code changes.',     href: 'https://git-scm.com/doc' },
   { name: 'GitHub',       description: 'Hosts repos and enables team collaboration and open source.', href: 'https://docs.github.com/en/get-started' },
   { name: 'Figma',        description: 'Design and prototype UIs before writing any code.',           href: 'https://www.figma.com/resources/learn-design' },
@@ -166,7 +177,7 @@ function ToolCard({ name, description, href, index }) {
 
 export default function Toolkit() {
   return (
-    <section id="tech" className="py-20 bg-zinc-100 dark:bg-zinc-900">
+    <section id="tech" className="scroll-mt-20 py-20 bg-zinc-100 dark:bg-zinc-900">
       <div className="max-w-6xl mx-auto px-6 text-center">
         <h2 className="text-4xl font-semibold mb-4 text-zinc-900 dark:text-zinc-50">Developer Toolkit</h2>
         <p className="text-zinc-500 mb-12 dark:text-zinc-400">The tools and technologies in my stack. Click any to start learning.</p>

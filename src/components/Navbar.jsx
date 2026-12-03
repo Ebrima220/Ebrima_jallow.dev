@@ -3,17 +3,75 @@ import { Link, useLocation } from 'react-router'
 import { useLenis } from 'lenis/react'
 import ThemeToggle from './ThemeToggle'
 
+const SECTION_IDS = ['skills', 'about', 'projects', 'tech', 'contact']
+const MARKER = 96
+
+function sectionInView() {
+  const canScroll = document.documentElement.scrollHeight > window.innerHeight + 8
+  const nearBottom = canScroll && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+  if (nearBottom) return 'contact'
+
+  let current = ''
+  for (const id of SECTION_IDS) {
+    const el = document.getElementById(id)
+    if (el && el.getBoundingClientRect().top <= MARKER) current = id
+  }
+  return current
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [active, setActive] = useState('')
   const { pathname } = useLocation()
   const lenis = useLenis()
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+    let frame = 0
+
+    const update = () => {
+      setScrolled(window.scrollY > 20)
+      if (pathname !== '/') {
+        setActive('')
+        return
+      }
+
+      const hashId = window.location.hash.replace('#', '')
+      const target = document.getElementById(hashId)
+      const waitingForHash = window.scrollY < 8
+        && SECTION_IDS.includes(hashId)
+        && target
+        && target.getBoundingClientRect().top > MARKER
+
+      if (waitingForHash) {
+        setActive(hashId)
+        return
+      }
+
+      const current = sectionInView()
+      setActive((prev) => (prev === current ? prev : current))
+
+      const nextHash = current ? `#${current}` : ''
+      if (window.location.hash !== nextHash) {
+        const next = `${window.location.pathname}${window.location.search}${nextHash}`
+        window.history.replaceState(window.history.state, '', next)
+      }
+    }
+
+    const onScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [pathname])
 
   const links = [
     { hash: 'skills', label: 'Skills' },
@@ -58,8 +116,15 @@ export default function Navbar() {
                 hash={hash}
                 label={label}
                 onHome={pathname === '/'}
-                className={`hover:text-teal-600 transition-colors dark:hover:text-teal-400 ${
-                  scrolled ? 'text-zinc-200' : 'text-zinc-500 dark:text-zinc-300'
+                active={active === hash}
+                className={`transition-colors ${
+                  active === hash
+                    ? scrolled
+                      ? 'font-semibold text-teal-300'
+                      : 'font-semibold text-teal-600 dark:text-teal-400'
+                    : scrolled
+                      ? 'text-zinc-200 hover:text-teal-300'
+                      : 'text-zinc-500 hover:text-teal-600 dark:text-zinc-300 dark:hover:text-teal-400'
                 }`}
               />
             ))}
@@ -100,7 +165,12 @@ export default function Navbar() {
               label={label}
               onHome={pathname === '/'}
               onClick={closeMenu}
-              className="hover:text-teal-600 transition-colors"
+              active={active === hash}
+              className={`transition-colors ${
+                active === hash
+                  ? 'font-semibold text-teal-600 dark:text-teal-400'
+                  : 'hover:text-teal-600 dark:hover:text-teal-400'
+              }`}
             />
           ))}
         </div>
@@ -109,10 +179,10 @@ export default function Navbar() {
   )
 }
 
-function SectionLink({ hash, label, onHome, className, onClick }) {
+function SectionLink({ hash, label, onHome, className, onClick, active }) {
   if (onHome) {
     return (
-      <a href={`#${hash}`} onClick={onClick} className={className}>
+      <a href={`#${hash}`} onClick={onClick} className={className} aria-current={active ? 'true' : undefined}>
         {label}
       </a>
     )
@@ -123,6 +193,7 @@ function SectionLink({ hash, label, onHome, className, onClick }) {
       to={{ pathname: '/', hash: `#${hash}` }}
       onClick={onClick}
       className={className}
+      aria-current={active ? 'true' : undefined}
     >
       {label}
     </Link>

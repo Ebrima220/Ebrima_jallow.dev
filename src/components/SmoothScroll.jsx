@@ -26,7 +26,7 @@ export default function SmoothScroll({ children }) {
         lerp: 0.18,
         smoothWheel: true,
         wheelMultiplier: 1.05,
-        anchors: { duration: 0.7 },
+        anchors: { duration: 0.7, offset: -80 },
         stopInertiaOnNavigate: true,
       }}
     >

@@ -53,7 +53,7 @@ export default function Hero() {
           </motion.p>
           <motion.div variants={item} className="flex flex-wrap justify-center gap-3">
             <Button asChild className="h-auto rounded-3xl px-6 py-3">
-              <a href="/cv.pdf" download>Download CV</a>
+              <a href="#projects">View Project</a>
             </Button>
             <Button asChild variant="outline" className="h-auto rounded-3xl px-6 py-3">
               <a href="#contact">Contact Me</a>
@@ -77,7 +77,7 @@ export default function Hero() {
             </motion.p>
             <motion.div variants={item} className="mt-10 flex flex-wrap gap-4">
               <Button asChild size="lg" className="h-auto rounded-3xl px-8 py-4">
-                <a href="/cv.pdf" download>Download CV</a>
+                <a href="#projects">View Project</a>
               </Button>
               <Button asChild variant="outline" size="lg" className="h-auto rounded-3xl px-8 py-4">
                 <a href="#contact">Contact Me</a>

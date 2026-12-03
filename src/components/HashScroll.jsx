@@ -21,7 +21,7 @@ export default function HashScroll() {
       if (currentHash) {
         const target = document.querySelector(currentHash)
         if (!target) return
-        if (currentLenis) currentLenis.scrollTo(target, { duration: 0.7 })
+        if (currentLenis) currentLenis.scrollTo(target, { duration: 0.7, offset: -80 })
         else target.scrollIntoView()
         return
       }
