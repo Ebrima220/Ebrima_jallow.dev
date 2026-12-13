@@ -2,6 +2,9 @@ import { motion } from 'motion/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 
+const description =
+  'I take rough ideas and turn them into software people can open, understand, and keep using. I stay with an idea through testing until it is clear and reliable. I try new AI tools and look for practical ways to use them. Every project is a chance to get sharper.'
+
 const ease = [0.22, 1, 0.36, 1]
 
 const group = {
@@ -48,8 +51,8 @@ export default function Hero() {
           <motion.h1 variants={item} className="text-3xl font-semibold leading-tight text-zinc-900 mb-4 dark:text-zinc-50">
             Hi, I'm <span className="text-teal-600 dark:text-teal-400">Ebrima Jallow</span>
           </motion.h1>
-          <motion.p variants={item} className="text-base text-zinc-600 max-w-xs mb-8 dark:text-zinc-300">
-            I design and build clean, modern, and responsive web experiences that users love.
+          <motion.p variants={item} className="text-base leading-relaxed text-zinc-600 max-w-sm mb-8 dark:text-zinc-300">
+            {description}
           </motion.p>
           <motion.div variants={item} className="flex flex-wrap justify-center gap-3">
             <Button asChild className="h-auto rounded-3xl px-6 py-3">
@@ -72,8 +75,8 @@ export default function Hero() {
             <motion.h1 variants={item} className="text-6xl md:text-7xl font-semibold leading-tight text-zinc-900 dark:text-zinc-50">
               Hi, I'm <span className="text-teal-600 dark:text-teal-400">Ebrima Jallow</span>
             </motion.h1>
-            <motion.p variants={item} className="mt-6 text-xl text-zinc-600 max-w-md dark:text-zinc-300">
-              I design and build clean, modern, and responsive web experiences that users love.
+            <motion.p variants={item} className="mt-6 text-xl leading-relaxed text-zinc-600 max-w-lg dark:text-zinc-300">
+              {description}
             </motion.p>
             <motion.div variants={item} className="mt-10 flex flex-wrap gap-4">
               <Button asChild size="lg" className="h-auto rounded-3xl px-8 py-4">
