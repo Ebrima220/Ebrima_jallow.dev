@@ -33,7 +33,7 @@ The nav lists Skills, About, Projects, Toolkit, and Contact, in that order. The 
 ## Hero
 
 - Role label: Software Developer.
-- Description, about 50 words, drawn from the About section: I take rough ideas and turn them into software people can open, understand, and keep using. I stay with an idea through testing until it is clear and reliable. I try new AI tools and look for practical ways to use them. Every project is a chance to get sharper.
+- Description: I'm a software developer who enjoys turning ideas into clean, working applications. I focus on writing reliable, maintainable code and building practical solutions across the stack.
 - Primary button: **View Project**. It scrolls to `#projects`.
 - Secondary button: **Contact Me**. It scrolls to `#contact`.
 - The page does not offer a CV download.

@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 
 const description =
-  'I take rough ideas and turn them into software people can open, understand, and keep using. I stay with an idea through testing until it is clear and reliable. I try new AI tools and look for practical ways to use them. Every project is a chance to get sharper.'
+  "I'm a software developer who enjoys turning ideas into clean, working applications. I focus on writing reliable, maintainable code and building practical solutions across the stack."
 
 const ease = [0.22, 1, 0.36, 1]
 
